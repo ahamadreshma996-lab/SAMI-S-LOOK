@@ -567,9 +567,7 @@ function checkout() {
     `;
 
 }
-
-
-// 15. PLACE ORDER
+// 15. PLACE ORDER THROUGH WHATSAPP
 
 function placeOrder() {
 
@@ -580,50 +578,64 @@ function placeOrder() {
     const address = document.getElementById("customer-address").value.trim();
 
     if (!name || !phone || !address) {
-
         alert("Please fill all details!");
-
         return;
-
     }
 
     if (!/^[0-9]{10}$/.test(phone)) {
-
         alert("Enter a valid 10-digit mobile number!");
-
         return;
-
     }
 
     if (cart.length === 0) {
-
         alert("Your cart is empty!");
-
         return;
-
     }
 
-    alert(
-
-        "Thank you, " + name +
-
-        "! Your demo order has been placed successfully."
-
+    const total = cart.reduce((sum, item) =>
+        sum + item.price * item.quantity, 0
     );
 
-    cart = [];
+    let message = `
+🛍️ SAMI'S LOOK - NEW ORDER!
 
-    updateCart();
+Customer Name: ${name}
 
-    document.getElementById("customer-name").value = "";
+Customer Phone: ${phone}
 
-    document.getElementById("customer-phone").value = "";
+Delivery Address: ${address}
 
-    document.getElementById("customer-address").value = "";
+ORDER DETAILS:
+;
 
-    showProducts();
+    cart.forEach(item => {
+
+        message += 
+${item.name}
+Colour: ${item.color}
+Size: ${item.size}
+Quantity: ${item.quantity}
+Price: ₹${item.price * item.quantity}
+;
+
+    });
+
+    message += 
+TOTAL AMOUNT: ₹${total}
+
+Thank you for shopping with SAMI'S LOOK ❤️
+`;
+
+    const storeNumber = "91YOUR_NUMBER_HERE";
+
+    const whatsappURL =
+        "https://wa.me/" + storeNumber +
+        "?text=" + encodeURIComponent(message);
+
+    window.open(whatsappURL, "_blank");
 
 }
+
 
 
 // 16. NOTIFICATION

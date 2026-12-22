@@ -454,6 +454,25 @@ button:hover {
     background: white;
     padding: 20px;
     border-left:
+}
+ /* RESPONSIVE PRODUCT LAYOUT */
+
+/* DESKTOP */
+.products {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 20px;
+}
+
+/* TABLETS */
+@media screen and (max-width: 900px) {
+
+    .products {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 15px;
+    }
+
+}
 
  /* MOBILE PHONES */
 

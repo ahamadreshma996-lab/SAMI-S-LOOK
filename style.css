@@ -490,3 +490,22 @@ button:hover {
     }
 
 }
+/* MOBILE CART NOTIFICATION FIX */
+
+@media screen and (max-width: 600px) {
+
+    #notification {
+        display: none;
+        position: fixed !important;
+        top: 15px !important;
+        left: 10px !important;
+        right: 10px !important;
+        width: auto !important;
+        max-width: none !important;
+        z-index: 99999 !important;
+        padding: 15px !important;
+        text-align: center !important;
+        box-sizing: border-box;
+    }
+
+}

@@ -1,172 +1,688 @@
+// ========================================
+// SAMI'S LOOK - COMPLETE JAVASCRIPT
+// ========================================
+
+// 1. PRODUCT COLLECTION
+
 const products = [
+
     {
         id: 1,
-        name: "Elegant Fashion Dress",
-        price: 599,
+        name: "Elegant Floral Dress",
+        brand: "Fashion Studio",
+        category: "Dresses",
+        price: 799,
+        oldPrice: 1499,
+        rating: 4.5,
+        colors: ["Pink", "Blue", "Black"],
+        sizes: ["S", "M", "L", "XL"],
         image: "https://images.unsplash.com/photo-1539008835657-9e8e9680c956?w=600"
     },
+
     {
         id: 2,
-        name: "Stylish Women's Outfit",
-        price: 699,
-        image: "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600"
+        name: "Stylish Handbag",
+        brand: "Luxury Collection",
+        category: "Handbags",
+        price: 599,
+        oldPrice: 999,
+        rating: 4.6,
+        colors: ["Black", "Brown", "White"],
+        sizes: [],
+        image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600"
     },
+
     {
         id: 3,
-        name: "Casual Fashion Look",
-        price: 499,
-        image: "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=600"
+        name: "Classic Sneakers",
+        brand: "Urban Style",
+        category: "Shoes",
+        price: 999,
+        oldPrice: 1599,
+        rating: 4.4,
+        colors: ["White", "Black"],
+        sizes: ["6", "7", "8", "9"],
+        image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600"
     },
+
     {
         id: 4,
-        name: "Trendy Summer Outfit",
-        price: 599,
-        image: "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=600"
+        name: "Fashion Sunglasses",
+        brand: "Style Studio",
+        category: "Sunglasses",
+        price: 399,
+        oldPrice: 799,
+        rating: 4.3,
+        colors: ["Black", "Brown"],
+        sizes: [],
+        image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=600"
     },
+
     {
         id: 5,
-        name: "Modern Women's Style",
-        price: 799,
-        image: "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=600"
+        name: "Women's Party Dress",
+        brand: "Fashion Studio",
+        category: "Dresses",
+        price: 899,
+        oldPrice: 1799,
+        rating: 4.7,
+        colors: ["Red", "Black", "Blue"],
+        sizes: ["S", "M", "L", "XL"],
+        image: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600"
     },
+
     {
         id: 6,
-        name: "Beautiful Party Wear",
-        price: 899,
-        image: "https://images.unsplash.com/photo-1566206091558-7f218b696731?w=600"
+        name: "Casual Women's Shoes",
+        brand: "Urban Collection",
+        category: "Shoes",
+        price: 699,
+        oldPrice: 1299,
+        rating: 4.2,
+        colors: ["White", "Pink"],
+        sizes: ["6", "7", "8", "9"],
+        image: "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=600"
+    },
+
+    {
+        id: 7,
+        name: "Premium Shoulder Bag",
+        brand: "Luxury Collection",
+        category: "Handbags",
+        price: 799,
+        oldPrice: 1499,
+        rating: 4.5,
+        colors: ["Black", "Cream"],
+        sizes: [],
+        image: "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=600"
+    },
+
+    {
+        id: 8,
+        name: "Trendy Sunglasses",
+        brand: "Style Studio",
+        category: "Sunglasses",
+        price: 499,
+        oldPrice: 999,
+        rating: 4.4,
+        colors: ["Black", "Brown"],
+        sizes: [],
+        image: "https://images.unsplash.com/photo-1473496169904-658ba7c44d8a?w=600"
     }
+
 ];
+
+
+// 2. CART COLLECTION
 
 let cart = [];
 
-function displayProducts() {
+let selectedCategory = "All";
+
+
+// 3. START SHOPPING
+
+function startShopping() {
+
+    document.getElementById("welcome-page").style.display = "none";
+
+    document.getElementById("shop-app").style.display = "block";
+
+    showProducts();
+
+}
+
+
+// 4. DISPLAY PRODUCTS
+
+function displayProducts(list = products) {
+
     const container = document.getElementById("products");
 
-    container.innerHTML = products.map(product => `
+    if (!container) return;
+
+    if (list.length === 0) {
+
+        container.innerHTML = "<h3>No products found!</h3>";
+
+        return;
+
+    }
+
+    container.innerHTML = list.map(product => {
+
+        const discount = Math.round(
+            ((product.oldPrice - product.price) / product.oldPrice) * 100
+        );
+
+        return `
+
         <div class="product-card">
-            <img src="${product.image}" alt="${product.name}">
+
+            <img
+                src="${product.image}"
+                alt="${product.name}"
+                onerror="this.src='https://placehold.co/400x400?text=Product'"
+            >
+
             <h3>${product.name}</h3>
-            <p class="price">₹${product.price}</p>
-            <button onclick="addToCart(${product.id})">Add to Cart</button>
-            <button class="buy-button" onclick="buyNow(${product.id})">Buy Now</button>
+
+            <p>${product.brand}</p>
+
+            <p>⭐ ${product.rating} / 5</p>
+
+            <p class="price">
+
+                ₹${product.price}
+
+                <del>₹${product.oldPrice}</del>
+
+            </p>
+
+            <p>${discount}% OFF</p>
+
+            <p>Available Colours: ${product.colors.join(", ")}</p>
+
+            ${
+                product.sizes.length > 0
+                ? `
+                <label>Choose Size:</label>
+
+                <select id="size-${product.id}">
+
+                    ${product.sizes.map(size =>
+                        `<option value="${size}">${size}</option>`
+                    ).join("")}
+
+                </select>
+                `
+                : ""
+            }
+
+            <label>Choose Colour:</label>
+
+            <select id="color-${product.id}">
+
+                ${product.colors.map(color =>
+                    `<option value="${color}">${color}</option>`
+                ).join("")}
+
+            </select>
+
+            <br><br>
+
+            <button onclick="addToCart(${product.id})">
+
+                Add to Cart
+
+            </button>
+
+            <button
+                class="buy-button"
+                onclick="buyNow(${product.id})"
+            >
+
+                Buy Now
+
+            </button>
+
         </div>
-    `).join("");
+
+        `;
+
+    }).join("");
+
 }
+
+
+// 5. SHOW PRODUCTS
 
 function showProducts() {
+
     document.getElementById("products-section").style.display = "block";
+
     document.getElementById("cart-section").style.display = "none";
+
     document.getElementById("checkout-section").style.display = "none";
+
+    selectedCategory = "All";
+
+    displayProducts(products);
+
 }
+
+
+// 6. SEARCH PRODUCTS
+
+function searchProducts() {
+
+    const searchInput =
+        document.getElementById("search-input") ||
+        document.getElementById("searchInput");
+
+    if (!searchInput) return;
+
+    const searchText = searchInput.value.toLowerCase();
+
+    const filtered = products.filter(product => {
+
+        return (
+
+            product.name.toLowerCase().includes(searchText) ||
+
+            product.category.toLowerCase().includes(searchText) ||
+
+            product.brand.toLowerCase().includes(searchText)
+
+        );
+
+    });
+
+    displayProducts(filtered);
+
+}
+
+
+// 7. FILTER PRODUCTS
+
+function filterProducts(category) {
+
+    selectedCategory = category;
+
+    if (category === "All") {
+
+        displayProducts(products);
+
+    } else {
+
+        const filtered = products.filter(product =>
+
+            product.category === category
+
+        );
+
+        displayProducts(filtered);
+
+    }
+
+}
+
+
+// 8. ADD TO CART
 
 function addToCart(id) {
-    const product = products.find(item => item.id === id);
-    const existing = cart.find(item => item.id === id);
 
-    if (existing) {
-        existing.quantity++;
+    const product = products.find(item => item.id === id);
+
+    const color = document.getElementById(`color-${id}`).value;
+
+    const sizeElement = document.getElementById(`size-${id}`);
+
+    const size = sizeElement ? sizeElement.value : "N/A";
+
+    const existingItem = cart.find(item =>
+
+        item.id === id &&
+
+        item.color === color &&
+
+        item.size === size
+
+    );
+
+    if (existingItem) {
+
+        existingItem.quantity++;
+
     } else {
-        cart.push({...product, quantity: 1});
+
+        cart.push({
+
+            ...product,
+
+            color: color,
+
+            size: size,
+
+            quantity: 1
+
+        });
+
     }
 
-    updateCartCount();
-    showNotification();
+    updateCart();
+
+    showNotification("Product added to cart!");
+
 }
 
-function showNotification() {
-    const notification = document.getElementById("notification");
 
-    notification.style.display = "block";
+// 9. UPDATE CART
 
-    clearTimeout(window.notificationTimer);
+function updateCart() {
 
-    window.notificationTimer = setTimeout(() => {
-        notification.style.display = "none";
-    }, 3500);
+    const cartCount = document.getElementById("cart-count");
+
+    const totalItems = cart.reduce((total, item) =>
+
+        total + item.quantity, 0
+
+    );
+
+    if (cartCount) {
+
+        cartCount.innerText = totalItems;
+
+    }
+
+    const cartItems = document.getElementById("cart-items");
+
+    if (!cartItems) return;
+
+    if (cart.length === 0) {
+
+        cartItems.innerHTML = "<p>Your cart is empty!</p>";
+
+    } else {
+
+        cartItems.innerHTML = cart.map(item => `
+
+            <div class="cart-item">
+
+                <img
+                    src="${item.image}"
+                    alt="${item.name}"
+                    width="80"
+                >
+
+                <h3>${item.name}</h3>
+
+                <p>Colour: ${item.color}</p>
+
+                <p>Size: ${item.size}</p>
+
+                <p>Price: ₹${item.price}</p>
+
+                <p>Quantity: ${item.quantity}</p>
+
+                <p>Subtotal: ₹${item.price * item.quantity}</p>
+
+                <button onclick="changeQuantity(${item.id}, '${item.color}', '${item.size}', -1)">
+
+                    -
+
+                </button>
+
+                <button onclick="changeQuantity(${item.id}, '${item.color}', '${item.size}', 1)">
+
+                    +
+
+                </button>
+
+                <button onclick="removeFromCart(${item.id}, '${item.color}', '${item.size}')">
+
+                    Remove
+
+                </button>
+
+            </div>
+
+            <hr>
+
+        `).join("");
+
+    }
+
+    const total = cart.reduce((sum, item) =>
+
+        sum + item.price * item.quantity, 0
+
+    );
+
+    document.getElementById("cart-total").innerText = total;
+
 }
 
-function updateCartCount() {
-    const count = cart.reduce((total, item) => total + item.quantity, 0);
-    document.getElementById("cart-count").innerText = count;
+
+// 10. CHANGE QUANTITY
+
+function changeQuantity(id, color, size, amount) {
+
+    const item = cart.find(product =>
+
+        product.id === id &&
+
+        product.color === color &&
+
+        product.size === size
+
+    );
+
+    if (!item) return;
+
+    item.quantity += amount;
+
+    if (item.quantity <= 0) {
+
+        cart = cart.filter(product => product !== item);
+
+    }
+
+    updateCart();
+
 }
+
+
+// 11. REMOVE PRODUCT
+
+function removeFromCart(id, color, size) {
+
+    cart = cart.filter(item =>
+
+        !(item.id === id &&
+
+        item.color === color &&
+
+        item.size === size)
+
+    );
+
+    updateCart();
+
+    showNotification("Product removed!");
+
+}
+
+
+// 12. SHOW CART
 
 function showCart() {
+
     document.getElementById("products-section").style.display = "none";
+
     document.getElementById("cart-section").style.display = "block";
+
     document.getElementById("checkout-section").style.display = "none";
 
-    const container = document.getElementById("cart-items");
+    updateCart();
 
-    if (cart.length === 0) {
-        container.innerHTML = "<h3>Your cart is empty!</h3>";
-    } else {
-        container.innerHTML = cart.map(item => `
-            <div class="cart-item">
-                <span>${item.name}</span>
-                <span>₹${item.price}</span>
-                <span>Quantity: ${item.quantity}</span>
-                <button onclick="removeFromCart(${item.id})">Remove</button>
-            </div>
-        `).join("");
-    }
-
-    const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
-
-    document.getElementById("cart-total").innerText = "Total: ₹" + total;
 }
 
-function removeFromCart(id) {
-    cart = cart.filter(item => item.id !== id);
-    updateCartCount();
-    showCart();
-}
+
+// 13. BUY NOW
 
 function buyNow(id) {
-    const product = products.find(item => item.id === id);
 
-    cart = [{...product, quantity: 1}];
+    addToCart(id);
 
-    updateCartCount();
     checkout();
+
 }
 
+
+// 14. CHECKOUT
+
 function checkout() {
+
     if (cart.length === 0) {
-        alert("Your cart is empty!");
+
+        showNotification("Your cart is empty!");
+
         return;
+
     }
 
     document.getElementById("products-section").style.display = "none";
+
     document.getElementById("cart-section").style.display = "none";
+
     document.getElementById("checkout-section").style.display = "block";
 
-    const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+    const summary = document.getElementById("checkout-summary");
 
-    document.getElementById("checkout-summary").innerHTML = `
-        <h3>Order Total: ₹${total}</h3>
+    const total = cart.reduce((sum, item) =>
+
+        sum + item.price * item.quantity, 0
+
+    );
+
+    summary.innerHTML = `
+
+        <h3>Order Summary</h3>
+
+        ${cart.map(item => `
+
+            <p>
+
+                ${item.name} × ${item.quantity}
+
+                = ₹${item.price * item.quantity}
+
+            </p>
+
+        `).join("")}
+
+        <h3>Total Amount: ₹${total}</h3>
+
     `;
+
 }
 
+
+// 15. PLACE ORDER
+
 function placeOrder() {
+
     const name = document.getElementById("customer-name").value.trim();
+
     const phone = document.getElementById("customer-phone").value.trim();
+
     const address = document.getElementById("customer-address").value.trim();
 
     if (!name || !phone || !address) {
-        alert("Please fill in all delivery details.");
+
+        alert("Please fill all details!");
+
         return;
+
     }
 
-    if (!/^\d{10}$/.test(phone)) {
-        alert("Please enter a valid 10-digit phone number.");
+    if (!/^[0-9]{10}$/.test(phone)) {
+
+        alert("Enter a valid 10-digit mobile number!");
+
         return;
+
     }
 
-    alert("Thank you, " + name + "! Your demo order has been placed with Sami's Look.");
+    if (cart.length === 0) {
+
+        alert("Your cart is empty!");
+
+        return;
+
+    }
+
+    alert(
+
+        "Thank you, " + name +
+
+        "! Your demo order has been placed successfully."
+
+    );
 
     cart = [];
-    updateCartCount();
+
+    updateCart();
+
+    document.getElementById("customer-name").value = "";
+
+    document.getElementById("customer-phone").value = "";
+
+    document.getElementById("customer-address").value = "";
+
     showProducts();
+
 }
 
-displayProducts();
+
+// 16. NOTIFICATION
+
+function showNotification(message) {
+
+    let notification = document.getElementById("notification");
+
+    if (!notification) {
+
+        notification = document.createElement("div");
+
+        notification.id = "notification";
+
+        document.body.appendChild(notification);
+
+    }
+
+    notification.innerHTML = `
+        <span>✓</span> ${message}
+        <br>
+        <small>Continue Shopping with Sami's Look ❤️</small>
+    `;
+
+    notification.style.display = "block";
+
+    notification.style.position = "fixed";
+
+    notification.style.top = "20px";
+
+    notification.style.right = "20px";
+
+    notification.style.zIndex = "9999";
+
+    notification.style.background = "#222";
+
+    notification.style.color = "white";
+
+    notification.style.padding = "15px 22px";
+
+    notification.style.borderRadius = "10px";
+
+    notification.style.boxShadow = "0 4px 15px rgba(0,0,0,0.2)";
+
+    setTimeout(() => {
+
+        notification.style.display = "none";
+
+    }, 2500);
+
+}
+
+
+// 17. INITIAL DISPLAY
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    displayProducts(products);
+
+    updateCart();
+
+});

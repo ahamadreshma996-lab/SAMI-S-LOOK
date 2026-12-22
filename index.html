@@ -1,57 +1,281 @@
 <!DOCTYPE html>
+
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SAMI'S LOOK</title>
-    <link rel="stylesheet" href="style.css">
+&#x20;   <meta charset="UTF-8">
+&#x20;   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SAMI'S LOOK | Fashion & Lifestyle</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 </head>
+
 <body>
 
-<header>
+<!-- WELCOME PAGE -->
+
+<section id="welcome-page">
+
+<div class="welcome-content">
+
     <h1>SAMI'S LOOK</h1>
-    <p>Discover the latest fashion trends</p>
-    <button onclick="showProducts()">Shop Now</button>
-</header>
 
-<nav>
-    <h2>SAMI'S LOOK</h2>
-    <div>
-        <button onclick="showProducts()">Home</button>
-        <button onclick="showCart()">Cart 🛒 (<span id="cart-count">0</span>)</button>
-    </div>
-</nav>
+    <h2>Discover Your Style. Express Yourself.</h2>
 
-<section id="products-section">
-    <h2>Explore Our Collection</h2>
-    <div class="products" id="products"></div>
-</section>
+    <p>
+        Fashion is not just about clothes.
+        It's about expressing who you are.
+        Find your style and make every moment beautiful.
+    </p>
 
-<section id="cart-section" style="display:none;">
-    <h2>Your Shopping Cart</h2>
-    <div id="cart-items"></div>
-    <h3 id="cart-total">Total: ₹0</h3>
-    <button onclick="showProducts()">Continue Shopping</button>
-    <button onclick="checkout()">Proceed to Buy</button>
-</section>
+    <button onclick="startShopping()">
+        GET STARTED →
+    </button>
 
-<section id="checkout-section" style="display:none;">
-    <h2>Checkout</h2>
-    <div id="checkout-summary"></div>
-
-    <input type="text" id="customer-name" placeholder="Your Name">
-    <input type="tel" id="customer-phone" placeholder="Phone Number">
-    <textarea id="customer-address" placeholder="Delivery Address"></textarea>
-
-    <button onclick="placeOrder()">Place Order</button>
-    <button onclick="showCart()">Back to Cart</button>
-</section>
-
-<div id="notification" class="notification">
-    <h3>✓ Added to your cart!</h3>
-    <p>Continue shopping with Sami's Designs ♡</p>
 </div>
 
-<script src="script.js"></script>
+
+</section>
+
+<!-- MAIN SHOPPING WEBSITE -->
+
+<div id="shop-app" style="display\:none;">
+
+
+<!-- TOP NAVIGATION -->
+
+<nav class="main-navbar">
+
+    <div class="logo">
+        <h2>SAMI'S LOOK</h2>
+    </div>
+
+    <div class="nav-categories">
+
+        <button onclick="showProducts()">HOME</button>
+
+        <button onclick="filterProducts('Dresses')">
+            DRESSES
+        </button>
+
+        <button onclick="filterProducts('Handbags')">
+            HANDBAGS
+        </button>
+
+        <button onclick="filterProducts('Shoes')">
+            SHOES
+        </button>
+
+        <button onclick="filterProducts('Sunglasses')">
+            SUNGLASSES
+        </button>
+
+    </div>
+
+    <div class="nav-actions">
+
+        <input
+            type="text"
+            id="search-input"
+            placeholder="Search for products..."
+        >
+
+        <button onclick="showCart()">
+            🛒 BAG (<span id="cart-count">0</span>)
+        </button>
+
+    </div>
+
+</nav>
+
+
+<!-- HOMEPAGE BANNER -->
+
+<section class="hero-banner">
+
+    <div class="hero-content">
+
+        <h1>UPGRADE YOUR STYLE</h1>
+
+        <h2>New Trends. New Collections.</h2>
+
+        <p>
+            Explore fashion that matches your personality.
+        </p>
+
+        <button onclick="showProducts()">
+            EXPLORE NOW
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- CATEGORY SECTION -->
+
+<section class="category-section">
+
+    <h2>SHOP BY CATEGORY</h2>
+
+    <div class="category-container">
+
+        <div class="category-card"
+             onclick="filterProducts('Dresses')">
+            <h3>👗</h3>
+            <h3>Dresses</h3>
+            <p>Explore Fashion</p>
+        </div>
+
+        <div class="category-card"
+             onclick="filterProducts('Handbags')">
+            <h3>👜</h3>
+            <h3>Handbags</h3>
+            <p>Carry Your Style</p>
+        </div>
+
+        <div class="category-card"
+             onclick="filterProducts('Shoes')">
+            <h3>👟</h3>
+            <h3>Shoes</h3>
+            <p>Step Into Fashion</p>
+        </div>
+
+        <div class="category-card"
+             onclick="filterProducts('Sunglasses')">
+            <h3>🕶️</h3>
+            <h3>Sunglasses</h3>
+            <p>Complete Your Look</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PRODUCTS SECTION -->
+
+<section id="products-section">
+
+    <div class="section-heading">
+
+        <h2>EXPLORE OUR COLLECTION</h2>
+
+        <p>
+            Discover the latest fashion and lifestyle collections.
+        </p>
+
+    </div>
+
+    <div class="products" id="products">
+
+        <!-- Products will be displayed using JavaScript -->
+
+    </div>
+
+</section>
+
+
+<!-- CART SECTION -->
+
+<section id="cart-section" style="display:none;">
+
+    <h2>YOUR SHOPPING BAG 🛒</h2>
+
+    <div id="cart-items"></div>
+
+    <h3 id="cart-total">Total: ₹0</h3>
+
+    <button onclick="showProducts()">
+        CONTINUE SHOPPING
+    </button>
+
+    <button onclick="checkout()">
+        PROCEED TO BUY
+    </button>
+
+</section>
+
+
+<!-- CHECKOUT SECTION -->
+
+<section id="checkout-section" style="display:none;">
+
+    <h2>CHECKOUT</h2>
+
+    <div id="checkout-summary"></div>
+
+    <h3>Delivery Details</h3>
+
+    <input
+        type="text"
+        id="customer-name"
+        placeholder="Your Name"
+    >
+
+    <input
+        type="tel"
+        id="customer-phone"
+        placeholder="Phone Number"
+    >
+
+    <textarea
+        id="customer-address"
+        placeholder="Delivery Address"
+    ></textarea>
+
+    <button onclick="placeOrder()">
+        PLACE ORDER
+    </button>
+
+    <button onclick="showCart()">
+        BACK TO CART
+    </button>
+
+</section>
+
+
+<!-- NOTIFICATION -->
+
+<div id="notification" class="notification" style="display: none;"></div>
+
+    <h3>✓ Added to your cart!</h3>
+
+    <p>Continue shopping with Sami's Look ♡</p>
+
+</div>
+
+
+<!-- FOOTER -->
+
+<footer class="main-footer">
+
+    <h2>SAMI'S LOOK</h2>
+
+    <p>
+        Discover your style. Express your beauty.
+        Make every moment fashionable.
+    </p>
+
+    <p>© 2026 SAMI'S LOOK. All Rights Reserved.</p>
+
+</footer>
+```
+
+</div>
+
+<!-- JAVASCRIPT -->
+
+<script>      function startShopping() {          document.getElementById("welcome-page").style.display = "none";          document.getElementById("shop-app").style.display = "block";          showProducts();      }  \</script>
+
+<script src="script.js">\</script>
+
 </body>
 </html>

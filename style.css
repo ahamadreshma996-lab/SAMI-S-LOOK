@@ -349,6 +349,50 @@ button:hover {
     color: white;
 }
 
+/* DRESS SUBCATEGORY CARDS */
+
+#dress-subcategories {
+    padding: 45px 5%;
+    background: #fff;
+    text-align: center;
+}
+
+.dress-category-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.dress-category-card {
+    background: #fff0f5;
+    border: 1px solid #f8d7e3;
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.dress-category-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 20px rgba(233,30,99,0.15);
+}
+
+.dress-category-card img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    display: block;
+}
+
+.dress-category-card h3 {
+    padding: 15px;
+    font-size: 19px;
+    color: #282c3f;
+}
+
+
 
 /* ==============================
    CART SECTION

@@ -118,6 +118,7 @@ const products = [
 let cart = [];
 
 let selectedCategory = "All";
+let selectedDressType = "";
 
 
 // 3. START SHOPPING

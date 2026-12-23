@@ -1,4 +1,4 @@
-// ========================================
+/ ========================================
 // SAMI'S LOOK - COMPLETE JAVASCRIPT
 // ========================================
 
@@ -108,269 +108,16 @@ const products = [
         colors: ["Black", "Brown"],
         sizes: [],
         image: "https://images.unsplash.com/photo-1473496169904-658ba7c44d8a?w=600"
-    },
-
-
-{
-    id: 9,
-    name: "Traditional Cotton Kurta",
-    brand: "Indian Collection",
-    category: "Dresses",
-    dressType: "Kurta",
-    price: 599,
-    oldPrice: 999,
-    rating: 4.5,
-    colors: ["Pink", "Blue", "White"],
-    sizes: ["S", "M", "L", "XL"],
-    image: "https://images.unsplash.com/photo-1583391733956-6c78276477e4?w=600"
-},
-
-{
-    id: 10,
-    name: "Elegant Printed Kurta",
-    brand: "Ethnic Studio",
-    category: "Dresses",
-    dressType: "Kurta",
-    price: 699,
-    oldPrice: 1199,
-    rating: 4.4,
-    colors: ["Yellow", "Green", "Pink"],
-    sizes: ["S", "M", "L", "XL"],
-    image: "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=600"
-},
-
-{
-    id: 11,
-    name: "Designer Straight Kurta",
-    brand: "Fashion Studio",
-    category: "Dresses",
-    dressType: "Kurta",
-    price: 799,
-    oldPrice: 1299,
-    rating: 4.6,
-    colors: ["Black", "Blue", "Cream"],
-    sizes: ["S", "M", "L", "XL"],
-    image: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=600"
-},
-
-{
-    id: 12,
-    name: "Floral Western Dress",
-    brand: "Western Wear",
-    category: "Dresses",
-    dressType: "Western Dresses",
-    price: 799,
-    oldPrice: 1499,
-    rating: 4.5,
-    colors: ["Pink", "Blue", "Black"],
-    sizes: ["S", "M", "L", "XL"],
-    image: "https://images.unsplash.com/photo-1539008835657-9e8e9680c956?w=600"
-},
-
-{
-    id: 13,
-    name: "Casual Summer Dress",
-    brand: "Style Studio",
-    category: "Dresses",
-    dressType: "Western Dresses",
-    price: 699,
-    oldPrice: 1199,
-    rating: 4.3,
-    colors: ["White", "Pink", "Blue"],
-    sizes: ["S", "M", "L", "XL"],
-    image: "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600"
-},
-
-{
-    id: 14,
-    name: "Party Wear Western Dress",
-    brand: "Fashion Studio",
-    category: "Dresses",
-    dressType: "Western Dresses",
-    price: 999,
-    oldPrice: 1799,
-    rating: 4.7,
-    colors: ["Red", "Black"],
-    sizes: ["S", "M", "L", "XL"],
-    image: "https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=600"
-},
-
-{
-    id: 15,
-    name: "Traditional Designer Saree",
-    brand: "Ethnic Collection",
-    category: "Dresses",
-    dressType: "Sarees",
-    price: 999,
-    oldPrice: 1799,
-    rating: 4.6,
-    colors: ["Red", "Green", "Pink"],
-    sizes: [],
-    image: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=600"
-},
-
-{
-    id: 16,
-    name: "Elegant Party Saree",
-    brand: "Royal Fashion",
-    category: "Dresses",
-    dressType: "Sarees",
-    price: 1199,
-    oldPrice: 1999,
-    rating: 4.5,
-    colors: ["Blue", "Purple", "Black"],
-    sizes: [],
-    image: "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=600"
-},
-
-{
-    id: 17,
-    name: "Classic Silk Style Saree",
-    brand: "Indian Fashion",
-    category: "Dresses",
-    dressType: "Sarees",
-    price: 1499,
-    oldPrice: 2499,
-    rating: 4.7,
-    colors: ["Green", "Red", "Gold"],
-    sizes: [],
-    image: "https://images.unsplash.com/photo-1583391733981-849840a3c1d8?w=600"
-},
-
-{
-    id: 18,
-    name: "Casual Fashion Top",
-    brand: "Style Studio",
-    category: "Dresses",
-    dressType: "Tops",
-    price: 399,
-    oldPrice: 799,
-    rating: 4.4,
-    colors: ["White", "Pink", "Black"],
-    sizes: ["S", "M", "L", "XL"],
-    image: "https://images.unsplash.com/photo-1551163943-3f6a855d1153?w=600"
-},
-
-{
-    id: 19,
-    name: "Trendy Printed Top",
-    brand: "Urban Fashion",
-    category: "Dresses",
-    dressType: "Tops",
-    price: 499,
-    oldPrice: 899,
-    rating: 4.3,
-    colors: ["Blue", "Yellow", "White"],
-    sizes: ["S", "M", "L", "XL"],
-    image: "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=600"
-},
-
-{
-    id: 20,
-    name: "Elegant Party Top",
-    brand: "Fashion Studio",
-    category: "Dresses",
-    dressType: "Tops",
-    price: 599,
-    oldPrice: 999,
-    rating: 4.6,
-    colors: ["Black", "Pink", "Cream"],
-    sizes: ["S", "M", "L", "XL"],
-    image: "https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?w=600"
-},
-
-{
-    id: 21,
-    name: "Elegant Evening Gown",
-    brand: "Royal Collection",
-    category: "Dresses",
-    dressType: "Gowns",
-    price: 1499,
-    oldPrice: 2499,
-    rating: 4.7,
-    colors: ["Black", "Blue", "Red"],
-    sizes: ["S", "M", "L", "XL"],
-    image: "https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=600"
-},
-
-{
-    id: 22,
-    name: "Floral Party Gown",
-    brand: "Fashion Studio",
-    category: "Dresses",
-    dressType: "Gowns",
-    price: 1299,
-    oldPrice: 2199,
-    rating: 4.5,
-    colors: ["Pink", "Purple", "Blue"],
-    sizes: ["S", "M", "L", "XL"],
-    image: "https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=600"
-},
-
-{
-    id: 23,
-    name: "Designer Long Gown",
-    brand: "Luxury Fashion",
-    category: "Dresses",
-    dressType: "Gowns",
-    price: 1799,
-    oldPrice: 2999,
-    rating: 4.8,
-    colors: ["Red", "Black", "Navy"],
-    sizes: ["S", "M", "L", "XL"],
-    image: "https://images.unsplash.com/photo-1539008835657-9e8e9680c956?w=600"
-},
-
-{
-    id: 24,
-    name: "Traditional Sharara Set",
-    brand: "Ethnic Studio",
-    category: "Dresses",
-    dressType: "Sharara Sets",
-    price: 1299,
-    oldPrice: 2199,
-    rating: 4.6,
-    colors: ["Pink", "Green", "Blue"],
-    sizes: ["S", "M", "L", "XL"],
-    image: "https://images.unsplash.com/photo-1583391733981-849840a3c1d8?w=600"
-},
-
-{
-    id: 25,
-    name: "Party Wear Sharara",
-    brand: "Royal Collection",
-    category: "Dresses",
-    dressType: "Sharara Sets",
-    price: 1599,
-    oldPrice: 2599,
-    rating: 4.7,
-    colors: ["Red", "Black", "Purple"],
-    sizes: ["S", "M", "L", "XL"],
-    image: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=600"
-},
-
-{
-    id: 26,
-    name: "Designer Embroidered Sharara",
-    brand: "Indian Fashion",
-    category: "Dresses",
-    dressType: "Sharara Sets",
-    price: 1799,
-    oldPrice: 2999,
-    rating: 4.8,
-    colors: ["Pink", "Cream", "Green"],
-    sizes: ["S", "M", "L", "XL"],
-    image: "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=600"
-}
+    }
 
 ];
+
 
 // 2. CART COLLECTION
 
 let cart = [];
 
 let selectedCategory = "All";
-let selectedDressType = "";
 
 
 // 3. START SHOPPING
@@ -535,104 +282,28 @@ function searchProducts() {
 
 }
 
+
 // 7. FILTER PRODUCTS
 
 function filterProducts(category) {
 
     selectedCategory = category;
 
-    if (category === "Dresses") {
+    if (category === "All") {
 
-        displayDressTypes();
-        // 7B. FILTER DRESS TYPES
-
-function filterDressType(type) {
-
-    selectedDressType = type;
-
-    const filtered = products.filter(product =>
-        product.category === "Dresses" &&
-        product.dressType === type
-    );
-
-    displayProducts(filtered);
-
-}
-
-    } else if (category === "All") {
-
-        selectedDressType = "";
         displayProducts(products);
 
     } else {
 
-        selectedDressType = "";
-
         const filtered = products.filter(product =>
+
             product.category === category
+
         );
 
         displayProducts(filtered);
 
     }
-
-}
-
-
-// 7A. DISPLAY SIX DRESS TYPES
-
-function displayDressTypes() {
-
-    const dressTypes = [
-
-        {
-            name: "Kurta",
-            image: "https://images.unsplash.com/photo-1583391733956-6c78276477e4?w=600"
-        },
-
-        {
-            name: "Western Dresses",
-            image: "https://images.unsplash.com/photo-1539008835657-9e8e9680c956?w=600"
-        },
-
-        {
-            name: "Sarees",
-            image: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=600"
-        },
-
-        {
-            name: "Tops",
-            image: "https://images.unsplash.com/photo-1551163943-3f6a855d1153?w=600"
-        },
-
-        {
-            name: "Gowns",
-            image: "https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=600"
-        },
-
-        {
-            name: "Sharara Sets",
-            image: "https://images.unsplash.com/photo-1583391733981-849840a3c1d8?w=600"
-        }
-
-    ];
-
-    const container = document.getElementById("products");
-
-    container.innerHTML = dressTypes.map(type => `
-
-        <div class="product-card"
-             onclick="filterDressType('${type.name}')">
-
-            <img src="${type.image}" alt="${type.name}">
-
-            <h3>${type.name}</h3>
-
-            <button>Explore Now</button>
-
-        </div>
-
-    `).join("");
 
 }
 
@@ -897,6 +568,8 @@ function checkout() {
 
 }
 
+
+// 15. PLACE ORDER
 // 15. PLACE ORDER THROUGH WHATSAPP
 
 function placeOrder() {
@@ -908,39 +581,56 @@ function placeOrder() {
     const address = document.getElementById("customer-address").value.trim();
 
     if (!name || !phone || !address) {
+
         alert("Please fill all details!");
+
         return;
+
     }
 
     if (!/^[0-9]{10}$/.test(phone)) {
+
         alert("Enter a valid 10-digit mobile number!");
+
         return;
+
     }
 
     if (cart.length === 0) {
+
         alert("Your cart is empty!");
+
         return;
+
     }
 
+    alert(
     const total = cart.reduce((sum, item) =>
         sum + item.price * item.quantity, 0
     );
 
-    let message = 
+        "Thank you, " + name +
+    let message = `
 🛍️ SAMI'S LOOK - NEW ORDER!
 
+        "! Your demo order has been placed successfully."
 Customer Name: ${name}
 
+    );
 Customer Phone: ${phone}
 
+    cart = [];
 Delivery Address: ${address}
 
+    updateCart();
 ORDER DETAILS:
 ;
 
+    document.getElementById("customer-name").value = "";
     cart.forEach(item => {
 
-        message += `
+    document.getElementById("customer-phone").value = "";
+        message += 
 ${item.name}
 Colour: ${item.color}
 Size: ${item.size}
@@ -948,13 +638,15 @@ Quantity: ${item.quantity}
 Price: ₹${item.price * item.quantity}
 ;
 
+    document.getElementById("customer-address").value = "";
     });
 
-    message += `
+    showProducts();
+    message += 
 TOTAL AMOUNT: ₹${total}
 
 Thank you for shopping with SAMI'S LOOK ❤️
-;
+`;
 
     const storeNumber = "91YOUR_NUMBER_HERE";
 
@@ -965,6 +657,8 @@ Thank you for shopping with SAMI'S LOOK ❤️
     window.open(whatsappURL, "_blank");
 
 }
+
+
 
 // 16. NOTIFICATION
 

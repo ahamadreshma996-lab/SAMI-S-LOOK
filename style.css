@@ -56,8 +56,10 @@ button:hover {
     align-items: center;
     text-align: center;
     padding: 30px;
-    background: linear-gradient(135deg, #fce4ec, #f8bbd0, #f3d5df);
+    background: url("background_image.png") center center / cover no-repeat;
+    min-height: 100vh;   
 }
+
 
 .welcome-content {
     max-width: 750px;
@@ -81,7 +83,7 @@ button:hover {
     font-size: 17px;
     line-height: 1.9;
     margin-bottom: 35px;
-    color: #555;
+    color: #7a440ac9;
 }
 
 .welcome-content button {
@@ -92,11 +94,30 @@ button:hover {
     font-weight: bold;
     border-radius: 5px;
     letter-spacing: 1px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    animation: pulse 1.8s infinite;
 }
 
 .welcome-content button:hover {
-    background: #ad1457;
-    transform: scale(1.05);
+    background: #eeeeee;
+    color: #e91e63;
+    transform: scale(1.08);
+    box-shadow: 0 5px 20px rgba(233, 30, 99, 0.4);
+}
+
+/* Pulse animation */
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(233, 30, 99, 0.6);
+    }
+    70% {
+        box-shadow: 0 0 0 12px rgba(233, 30, 99, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(160, 88, 112, 0);
+    }
 }
 
 /* ==============================
